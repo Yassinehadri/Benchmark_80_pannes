@@ -1,0 +1,722 @@
+[
+    {
+        "nom_cas": "Cas 50 - paymentservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-08T09:21:00\n\n=== LOGS ===\n[ERROR] paymentservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] paymentservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 077d110b | Durée totale: 6013ms\n  api-gateway → paymentservice (5400ms, ERROR:OOM)\n  paymentservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 64 - currencyservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-15T11:34:00\n\n=== LOGS ===\n[FATAL] currencyservice: Configuration invalid: missing ENV variable\n[INFO]  currencyservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: 252126de | Durée totale: 15117ms\n  api-gateway → currencyservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 24 - checkoutservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-11T11:33:00\n\n=== LOGS ===\n[FATAL] checkoutservice: Configuration invalid: missing ENV variable\n[INFO]  checkoutservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: bd758d44 | Durée totale: 8810ms\n  api-gateway → checkoutservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 51 - paymentservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-09T14:25:00\n\n=== LOGS ===\n[WARN]  paymentservice: Request processing abnormally slow\n[WARN]  paymentservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: c3510555 | Durée totale: 16680ms\n  api-gateway → paymentservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 31 - recommendationservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-21T12:35:00\n\n=== LOGS ===\n[WARN]  recommendationservice: Retrying failed request (attempt 1/3)\n[ERROR] recommendationservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: 4bb52f59 | Durée totale: 19843ms\n  api-gateway → recommendationservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 56 - paymentservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-06T08:35:00\n\n=== LOGS ===\n[FATAL] paymentservice: Configuration invalid: missing ENV variable\n[INFO]  paymentservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: 091b4e5d | Durée totale: 15602ms\n  api-gateway → paymentservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 9 - cartservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-04T16:35:00\n\n=== LOGS ===\n[ERROR] cartservice: CPU throttling active, dropping requests\n[WARN]  cartservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 369bf6ca | Durée totale: 12727ms\n  api-gateway → cartservice (8500ms, TIMEOUT)\n  cartservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 47 - productcatalogservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-05T15:34:00\n\n=== LOGS ===\n[WARN]  productcatalogservice: Retrying failed request (attempt 1/3)\n[ERROR] productcatalogservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: a5a398af | Durée totale: 6588ms\n  api-gateway → productcatalogservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 58 - currencyservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-01T18:10:00\n\n=== LOGS ===\n[ERROR] currencyservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] currencyservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 65c427f0 | Durée totale: 12360ms\n  api-gateway → currencyservice (5400ms, ERROR:OOM)\n  currencyservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 40 - emailservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-03T16:49:00\n\n=== LOGS ===\n[FATAL] emailservice: Configuration invalid: missing ENV variable\n[INFO]  emailservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: dda17b37 | Durée totale: 6019ms\n  api-gateway → emailservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 16 - cartservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-15T13:17:00\n\n=== LOGS ===\n[FATAL] cartservice: Configuration invalid: missing ENV variable\n[INFO]  cartservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: afb3765c | Durée totale: 11139ms\n  api-gateway → cartservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 73 - adservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-23T09:27:00\n\n=== LOGS ===\n[ERROR] adservice: CPU throttling active, dropping requests\n[WARN]  adservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 4c1f51ab | Durée totale: 8488ms\n  api-gateway → adservice (8500ms, TIMEOUT)\n  adservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 60 - currencyservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-17T14:53:00\n\n=== LOGS ===\n[ERROR] currencyservice: Failed to open connection: too many open files\n[ERROR] currencyservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: fbe75f30 | Durée totale: 18323ms\n  frontend → currencyservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 39 - emailservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-23T12:40:00\n\n=== LOGS ===\n[WARN]  emailservice: Retrying failed request (attempt 1/3)\n[ERROR] emailservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: 183e9e86 | Durée totale: 14164ms\n  api-gateway → emailservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 43 - productcatalogservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-09T14:30:00\n\n=== LOGS ===\n[WARN]  productcatalogservice: Request processing abnormally slow\n[WARN]  productcatalogservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: fb58f488 | Durée totale: 22302ms\n  api-gateway → productcatalogservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 63 - currencyservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-19T15:57:00\n\n=== LOGS ===\n[WARN]  currencyservice: Retrying failed request (attempt 1/3)\n[ERROR] currencyservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: 9b01d28e | Durée totale: 20366ms\n  api-gateway → currencyservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 26 - recommendationservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-05T17:24:00\n\n=== LOGS ===\n[ERROR] recommendationservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] recommendationservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 3d5b9e7c | Durée totale: 19367ms\n  api-gateway → recommendationservice (5400ms, ERROR:OOM)\n  recommendationservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 57 - currencyservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-17T18:27:00\n\n=== LOGS ===\n[ERROR] currencyservice: CPU throttling active, dropping requests\n[WARN]  currencyservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 089febcb | Durée totale: 21120ms\n  api-gateway → currencyservice (8500ms, TIMEOUT)\n  currencyservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 77 - adservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-23T11:49:00\n\n=== LOGS ===\n[ERROR] adservice: No space left on device\n[FATAL] adservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: c6862ee2 | Durée totale: 21886ms\n  api-gateway → adservice (ERROR:disk_full)\n  adservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 2 - frontend (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-13T09:41:00\n\n=== LOGS ===\n[ERROR] frontend: java.lang.OutOfMemoryError: Java heap space\n[ERROR] frontend: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 9196a504 | Durée totale: 7207ms\n  api-gateway → frontend (5400ms, ERROR:OOM)\n  frontend: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 71 - shippingservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-17T14:16:00\n\n=== LOGS ===\n[WARN]  shippingservice: Retrying failed request (attempt 1/3)\n[ERROR] shippingservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: f69728af | Durée totale: 23867ms\n  api-gateway → shippingservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 54 - paymentservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-14T15:47:00\n\n=== LOGS ===\n[ERROR] paymentservice: SQL Connection timeout: database is unreachable\n[ERROR] paymentservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: cc1bd897 | Durée totale: 13652ms\n  frontend → paymentservice (15000ms, ERROR)\n  paymentservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 19 - checkoutservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-27T10:25:00\n\n=== LOGS ===\n[WARN]  checkoutservice: Request processing abnormally slow\n[WARN]  checkoutservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 601e8708 | Durée totale: 17870ms\n  api-gateway → checkoutservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 68 - shippingservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-11T10:45:00\n\n=== LOGS ===\n[ERROR] shippingservice: Failed to open connection: too many open files\n[ERROR] shippingservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 4bab6752 | Durée totale: 12100ms\n  frontend → shippingservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 20 - checkoutservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-16T13:57:00\n\n=== LOGS ===\n[ERROR] checkoutservice: Failed to open connection: too many open files\n[ERROR] checkoutservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: c0bb22b7 | Durée totale: 13930ms\n  frontend → checkoutservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 21 - checkoutservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-18T15:10:00\n\n=== LOGS ===\n[ERROR] checkoutservice: No space left on device\n[FATAL] checkoutservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 9c5e95e1 | Durée totale: 11560ms\n  api-gateway → checkoutservice (ERROR:disk_full)\n  checkoutservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 44 - productcatalogservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-18T14:50:00\n\n=== LOGS ===\n[ERROR] productcatalogservice: Failed to open connection: too many open files\n[ERROR] productcatalogservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 966542c4 | Durée totale: 9154ms\n  frontend → productcatalogservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 48 - productcatalogservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-16T18:17:00\n\n=== LOGS ===\n[FATAL] productcatalogservice: Configuration invalid: missing ENV variable\n[INFO]  productcatalogservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: 43cf37b1 | Durée totale: 16478ms\n  api-gateway → productcatalogservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 34 - emailservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-07T18:32:00\n\n=== LOGS ===\n[ERROR] emailservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] emailservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: b58a4e27 | Durée totale: 12029ms\n  api-gateway → emailservice (5400ms, ERROR:OOM)\n  emailservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 62 - currencyservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-14T09:14:00\n\n=== LOGS ===\n[ERROR] currencyservice: SQL Connection timeout: database is unreachable\n[ERROR] currencyservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: d7768a9c | Durée totale: 6830ms\n  frontend → currencyservice (15000ms, ERROR)\n  currencyservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 33 - emailservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-11T15:17:00\n\n=== LOGS ===\n[ERROR] emailservice: CPU throttling active, dropping requests\n[WARN]  emailservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: b9171e3f | Durée totale: 15493ms\n  api-gateway → emailservice (8500ms, TIMEOUT)\n  emailservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 8 - frontend (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-06T15:40:00\n\n=== LOGS ===\n[FATAL] frontend: Configuration invalid: missing ENV variable\n[INFO]  frontend: Shutting down gracefully\n\n=== TRACES ===\nTraceID: 28b43042 | Durée totale: 10274ms\n  api-gateway → frontend (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 66 - shippingservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-22T15:11:00\n\n=== LOGS ===\n[ERROR] shippingservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] shippingservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 9b2dacdd | Durée totale: 13547ms\n  api-gateway → shippingservice (5400ms, ERROR:OOM)\n  shippingservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 3 - frontend (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-07T13:32:00\n\n=== LOGS ===\n[WARN]  frontend: Request processing abnormally slow\n[WARN]  frontend: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 10aa56af | Durée totale: 7776ms\n  api-gateway → frontend (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 17 - checkoutservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-07T12:14:00\n\n=== LOGS ===\n[ERROR] checkoutservice: CPU throttling active, dropping requests\n[WARN]  checkoutservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: d9788249 | Durée totale: 6868ms\n  api-gateway → checkoutservice (8500ms, TIMEOUT)\n  checkoutservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 37 - emailservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-23T16:54:00\n\n=== LOGS ===\n[ERROR] emailservice: No space left on device\n[FATAL] emailservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 7e0faf77 | Durée totale: 9933ms\n  api-gateway → emailservice (ERROR:disk_full)\n  emailservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 23 - checkoutservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-12T14:18:00\n\n=== LOGS ===\n[WARN]  checkoutservice: Retrying failed request (attempt 1/3)\n[ERROR] checkoutservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: bcf51841 | Durée totale: 16901ms\n  api-gateway → checkoutservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 41 - productcatalogservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-26T16:22:00\n\n=== LOGS ===\n[ERROR] productcatalogservice: CPU throttling active, dropping requests\n[WARN]  productcatalogservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 74bae46d | Durée totale: 16312ms\n  api-gateway → productcatalogservice (8500ms, TIMEOUT)\n  productcatalogservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 25 - recommendationservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-13T16:55:00\n\n=== LOGS ===\n[ERROR] recommendationservice: CPU throttling active, dropping requests\n[WARN]  recommendationservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 85c88118 | Durée totale: 5550ms\n  api-gateway → recommendationservice (8500ms, TIMEOUT)\n  recommendationservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 6 - frontend (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-21T09:11:00\n\n=== LOGS ===\n[ERROR] frontend: SQL Connection timeout: database is unreachable\n[ERROR] frontend: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: a8c46c06 | Durée totale: 15067ms\n  frontend → frontend (15000ms, ERROR)\n  frontend → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 7 - frontend (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-08T12:26:00\n\n=== LOGS ===\n[WARN]  frontend: Retrying failed request (attempt 1/3)\n[ERROR] frontend: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: 5c4f7e56 | Durée totale: 22148ms\n  api-gateway → frontend (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 61 - currencyservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-23T10:42:00\n\n=== LOGS ===\n[ERROR] currencyservice: No space left on device\n[FATAL] currencyservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: a7ea89cd | Durée totale: 10032ms\n  api-gateway → currencyservice (ERROR:disk_full)\n  currencyservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 74 - adservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-06T08:24:00\n\n=== LOGS ===\n[ERROR] adservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] adservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 36c91efa | Durée totale: 20508ms\n  api-gateway → adservice (5400ms, ERROR:OOM)\n  adservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 10 - cartservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-09T08:10:00\n\n=== LOGS ===\n[ERROR] cartservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] cartservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 035662c8 | Durée totale: 15563ms\n  api-gateway → cartservice (5400ms, ERROR:OOM)\n  cartservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 53 - paymentservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-07T12:32:00\n\n=== LOGS ===\n[ERROR] paymentservice: No space left on device\n[FATAL] paymentservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 4ac2be99 | Durée totale: 8945ms\n  api-gateway → paymentservice (ERROR:disk_full)\n  paymentservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 22 - checkoutservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-04T13:40:00\n\n=== LOGS ===\n[ERROR] checkoutservice: SQL Connection timeout: database is unreachable\n[ERROR] checkoutservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: ae231bd2 | Durée totale: 23452ms\n  frontend → checkoutservice (15000ms, ERROR)\n  checkoutservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 67 - shippingservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-15T13:50:00\n\n=== LOGS ===\n[WARN]  shippingservice: Request processing abnormally slow\n[WARN]  shippingservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 3df81873 | Durée totale: 5243ms\n  api-gateway → shippingservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 59 - currencyservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: currencyservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-17T08:32:00\n\n=== LOGS ===\n[WARN]  currencyservice: Request processing abnormally slow\n[WARN]  currencyservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 111c52c6 | Durée totale: 7144ms\n  api-gateway → currencyservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "currencyservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 11 - cartservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-11T08:31:00\n\n=== LOGS ===\n[WARN]  cartservice: Request processing abnormally slow\n[WARN]  cartservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 368d9683 | Durée totale: 11619ms\n  api-gateway → cartservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 49 - paymentservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-23T08:28:00\n\n=== LOGS ===\n[ERROR] paymentservice: CPU throttling active, dropping requests\n[WARN]  paymentservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 1c9a515b | Durée totale: 8149ms\n  api-gateway → paymentservice (8500ms, TIMEOUT)\n  paymentservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 1 - frontend (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-10T16:23:00\n\n=== LOGS ===\n[ERROR] frontend: CPU throttling active, dropping requests\n[WARN]  frontend: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: 67bcefed | Durée totale: 20373ms\n  api-gateway → frontend (8500ms, TIMEOUT)\n  frontend: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 52 - paymentservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-03T09:28:00\n\n=== LOGS ===\n[ERROR] paymentservice: Failed to open connection: too many open files\n[ERROR] paymentservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 9ceb7fb1 | Durée totale: 17592ms\n  frontend → paymentservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 75 - adservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-07T10:24:00\n\n=== LOGS ===\n[WARN]  adservice: Request processing abnormally slow\n[WARN]  adservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: a1051262 | Durée totale: 8276ms\n  api-gateway → adservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 38 - emailservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-12T17:58:00\n\n=== LOGS ===\n[ERROR] emailservice: SQL Connection timeout: database is unreachable\n[ERROR] emailservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: c527a055 | Durée totale: 5691ms\n  frontend → emailservice (15000ms, ERROR)\n  emailservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 76 - adservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-27T10:47:00\n\n=== LOGS ===\n[ERROR] adservice: Failed to open connection: too many open files\n[ERROR] adservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 7e0bf784 | Durée totale: 20378ms\n  frontend → adservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 80 - adservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-10T14:59:00\n\n=== LOGS ===\n[FATAL] adservice: Configuration invalid: missing ENV variable\n[INFO]  adservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: 67810e1c | Durée totale: 22422ms\n  api-gateway → adservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 27 - recommendationservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-10T12:18:00\n\n=== LOGS ===\n[WARN]  recommendationservice: Request processing abnormally slow\n[WARN]  recommendationservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 69bb7969 | Durée totale: 16663ms\n  api-gateway → recommendationservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 35 - emailservice (Latence Réseau)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 25% | memory_usage: 30% | response_time_ms: 25000 | timestamp: 2024-02-25T14:45:00\n\n=== LOGS ===\n[WARN]  emailservice: Request processing abnormally slow\n[WARN]  emailservice: Upstream context deadline exceeded\n\n=== TRACES ===\nTraceID: 84cd4447 | Durée totale: 19684ms\n  api-gateway → emailservice (25000ms, DEADLINE_EXCEEDED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Congestion réseau / Latence",
+            "raison": "Le service subit une latence extrême déclenchant l'expiration du délai d'attente."
+        }
+    },
+    {
+        "nom_cas": "Cas 45 - productcatalogservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-24T12:51:00\n\n=== LOGS ===\n[ERROR] productcatalogservice: No space left on device\n[FATAL] productcatalogservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 77e4ae61 | Durée totale: 19919ms\n  api-gateway → productcatalogservice (ERROR:disk_full)\n  productcatalogservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 42 - productcatalogservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-13T08:18:00\n\n=== LOGS ===\n[ERROR] productcatalogservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] productcatalogservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 9bf8f4dc | Durée totale: 22215ms\n  api-gateway → productcatalogservice (5400ms, ERROR:OOM)\n  productcatalogservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 46 - productcatalogservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: productcatalogservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-10T10:37:00\n\n=== LOGS ===\n[ERROR] productcatalogservice: SQL Connection timeout: database is unreachable\n[ERROR] productcatalogservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: 233e057c | Durée totale: 17317ms\n  frontend → productcatalogservice (15000ms, ERROR)\n  productcatalogservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "productcatalogservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 13 - cartservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-22T18:39:00\n\n=== LOGS ===\n[ERROR] cartservice: No space left on device\n[FATAL] cartservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: ea47dfd5 | Durée totale: 10150ms\n  api-gateway → cartservice (ERROR:disk_full)\n  cartservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 78 - adservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-13T15:19:00\n\n=== LOGS ===\n[ERROR] adservice: SQL Connection timeout: database is unreachable\n[ERROR] adservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: 9d1aeed0 | Durée totale: 15738ms\n  frontend → adservice (15000ms, ERROR)\n  adservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 69 - shippingservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-12T09:15:00\n\n=== LOGS ===\n[ERROR] shippingservice: No space left on device\n[FATAL] shippingservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 121ecdae | Durée totale: 18630ms\n  api-gateway → shippingservice (ERROR:disk_full)\n  shippingservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 65 - shippingservice (Saturation CPU)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 99.5% | memory_usage: 45% | response_time_ms: 8500 | timestamp: 2024-02-08T11:34:00\n\n=== LOGS ===\n[ERROR] shippingservice: CPU throttling active, dropping requests\n[WARN]  shippingservice: Thread pool exhausted (100/100)\n\n=== TRACES ===\nTraceID: aaa99395 | Durée totale: 8520ms\n  api-gateway → shippingservice (8500ms, TIMEOUT)\n  shippingservice: internal_processing (DROPPED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Saturation CPU",
+            "raison": "Le processeur est saturé à plus de 99%, forçant le service à rejeter les requêtes."
+        }
+    },
+    {
+        "nom_cas": "Cas 30 - recommendationservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-02T08:18:00\n\n=== LOGS ===\n[ERROR] recommendationservice: SQL Connection timeout: database is unreachable\n[ERROR] recommendationservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: 7bd7f068 | Durée totale: 22325ms\n  frontend → recommendationservice (15000ms, ERROR)\n  recommendationservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 28 - recommendationservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-11T18:33:00\n\n=== LOGS ===\n[ERROR] recommendationservice: Failed to open connection: too many open files\n[ERROR] recommendationservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 44356b89 | Durée totale: 18515ms\n  frontend → recommendationservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 72 - shippingservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-17T11:51:00\n\n=== LOGS ===\n[FATAL] shippingservice: Configuration invalid: missing ENV variable\n[INFO]  shippingservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: f4e53e87 | Durée totale: 12477ms\n  api-gateway → shippingservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 79 - adservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: adservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-10T15:17:00\n\n=== LOGS ===\n[WARN]  adservice: Retrying failed request (attempt 1/3)\n[ERROR] adservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: daf341c2 | Durée totale: 6963ms\n  api-gateway → adservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "adservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 5 - frontend (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-23T13:17:00\n\n=== LOGS ===\n[ERROR] frontend: No space left on device\n[FATAL] frontend: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 7d5a7a76 | Durée totale: 11383ms\n  api-gateway → frontend (ERROR:disk_full)\n  frontend: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 55 - paymentservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: paymentservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-18T08:56:00\n\n=== LOGS ===\n[WARN]  paymentservice: Retrying failed request (attempt 1/3)\n[ERROR] paymentservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: ac735bee | Durée totale: 5383ms\n  api-gateway → paymentservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "paymentservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    },
+    {
+        "nom_cas": "Cas 12 - cartservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-03T16:33:00\n\n=== LOGS ===\n[ERROR] cartservice: Failed to open connection: too many open files\n[ERROR] cartservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 60168045 | Durée totale: 9189ms\n  frontend → cartservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 70 - shippingservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: shippingservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-03T17:53:00\n\n=== LOGS ===\n[ERROR] shippingservice: SQL Connection timeout: database is unreachable\n[ERROR] shippingservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: faaabea5 | Durée totale: 18563ms\n  frontend → shippingservice (15000ms, ERROR)\n  shippingservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "shippingservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 14 - cartservice (Perte de connexion Base de Données)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 22% | memory_usage: 40% | db_connection_active: 0 | timestamp: 2024-02-06T17:42:00\n\n=== LOGS ===\n[ERROR] cartservice: SQL Connection timeout: database is unreachable\n[ERROR] cartservice: Failed to execute query SELECT * FROM data\n\n=== TRACES ===\nTraceID: 57f66691 | Durée totale: 21440ms\n  frontend → cartservice (15000ms, ERROR)\n  cartservice → internal-db (15000ms, TIMEOUT)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Panne de dépendance (Database)",
+            "raison": "Le service ne parvient plus à joindre sa base de données."
+        }
+    },
+    {
+        "nom_cas": "Cas 18 - checkoutservice (Fuite mémoire (OOM))",
+        "input": "=== MÉTRIQUES ===\nservice: checkoutservice | cpu_usage: 40% | memory_usage: 98% | heap_used_mb: 8100 | timestamp: 2024-02-05T18:23:00\n\n=== LOGS ===\n[ERROR] checkoutservice: java.lang.OutOfMemoryError: Java heap space\n[ERROR] checkoutservice: GC overhead limit exceeded\n\n=== TRACES ===\nTraceID: 188fdb92 | Durée totale: 24550ms\n  api-gateway → checkoutservice (5400ms, ERROR:OOM)\n  checkoutservice: GC_pause (blocking)\n",
+        "reponse_attendue": {
+            "service_defaillant": "checkoutservice",
+            "type_panne": "Fuite mémoire (OutOfMemoryError)",
+            "raison": "La mémoire vive est saturée à 98% causant un OutOfMemoryError."
+        }
+    },
+    {
+        "nom_cas": "Cas 29 - recommendationservice (Disque plein)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 10% | memory_usage: 15% | disk_usage_percent: 100 | timestamp: 2024-02-01T11:50:00\n\n=== LOGS ===\n[ERROR] recommendationservice: No space left on device\n[FATAL] recommendationservice: Unable to write to local cache /var/cache\n\n=== TRACES ===\nTraceID: 429fad39 | Durée totale: 5469ms\n  api-gateway → recommendationservice (ERROR:disk_full)\n  recommendationservice: disk_write (FAILED)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Espace de stockage saturé",
+            "raison": "Le disque est plein à 100%, ce qui bloque les opérations d'écriture."
+        }
+    },
+    {
+        "nom_cas": "Cas 32 - recommendationservice (Crash Loop BackOff)",
+        "input": "=== MÉTRIQUES ===\nservice: recommendationservice | cpu_usage: 0% | memory_usage: 0% | restart_count: 15 | timestamp: 2024-02-24T08:55:00\n\n=== LOGS ===\n[FATAL] recommendationservice: Configuration invalid: missing ENV variable\n[INFO]  recommendationservice: Shutting down gracefully\n\n=== TRACES ===\nTraceID: d0bc1fd8 | Durée totale: 21550ms\n  api-gateway → recommendationservice (UNAVAILABLE, 503 Bad Gateway)\n",
+        "reponse_attendue": {
+            "service_defaillant": "recommendationservice",
+            "type_panne": "Erreur de configuration au démarrage",
+            "raison": "Le service redémarre en boucle à cause d'une variable d'environnement manquante."
+        }
+    },
+    {
+        "nom_cas": "Cas 36 - emailservice (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: emailservice | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-21T14:32:00\n\n=== LOGS ===\n[ERROR] emailservice: Failed to open connection: too many open files\n[ERROR] emailservice: Cannot bind to port\n\n=== TRACES ===\nTraceID: 593801dc | Durée totale: 17797ms\n  frontend → emailservice (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "emailservice",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 4 - frontend (Épuisement des Sockets)",
+        "input": "=== MÉTRIQUES ===\nservice: frontend | cpu_usage: 15% | memory_usage: 20% | open_sockets: 65535 | timestamp: 2024-02-05T16:20:00\n\n=== LOGS ===\n[ERROR] frontend: Failed to open connection: too many open files\n[ERROR] frontend: Cannot bind to port\n\n=== TRACES ===\nTraceID: 8c3938f9 | Durée totale: 23381ms\n  frontend → frontend (REFUSED, socket_error)\n",
+        "reponse_attendue": {
+            "service_defaillant": "frontend",
+            "type_panne": "Épuisement des descripteurs de fichiers",
+            "raison": "Le nombre maximal de connexions TCP est atteint, empêchant toute nouvelle communication."
+        }
+    },
+    {
+        "nom_cas": "Cas 15 - cartservice (Perte de Paquets Network)",
+        "input": "=== MÉTRIQUES ===\nservice: cartservice | cpu_usage: 30% | memory_usage: 35% | packet_drop_rate: 0.45 | timestamp: 2024-02-27T10:31:00\n\n=== LOGS ===\n[WARN]  cartservice: Retrying failed request (attempt 1/3)\n[ERROR] cartservice: Max retries reached, aborting\n\n=== TRACES ===\nTraceID: c1488e09 | Durée totale: 5171ms\n  api-gateway → cartservice (12000ms, ERROR:max_retries)\n",
+        "reponse_attendue": {
+            "service_defaillant": "cartservice",
+            "type_panne": "Instabilité réseau (Packet Loss)",
+            "raison": "Un taux élevé de perte de paquets (45%) force l'échec des tentatives de reconnexion."
+        }
+    }
+]
