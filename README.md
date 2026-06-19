@@ -58,9 +58,9 @@ Les arbres d'appels distribués (OpenTelemetry/Jaeger) respectent strictement la
 
 Pour éviter tout biais de classification lors de l'évaluation du F1-Score, le dataset est **parfaitement équilibré**. Il croise systématiquement les 10 microservices de l'application avec 8 catégories de pannes critiques, produisant exactement 10 cas par catégorie ($10 \times 8 = 80$ cas uniques) :
 
-* 💻 **Pannes Matérielles** : Saturation CPU (`cpu`), Fuite Mémoire (`mem`), Disque Plein (`disk`).
-* 🌐 **Pannes Réseau & Dépendances** : Latence Réseau (`delay`), Perte de Paquets (`loss`), Perte de connexion Base de données (`db_timeout`).
-* 🛠️ **Erreurs Système** : Épuisement des Sockets (`socket`), Erreur de Configuration / CrashLoop (`config`).
+*  **Pannes Matérielles** : Saturation CPU (`cpu`), Fuite Mémoire (`mem`), Disque Plein (`disk`).
+*  **Pannes Réseau & Dépendances** : Latence Réseau (`delay`), Perte de Paquets (`loss`), Perte de connexion Base de données (`db_timeout`).
+*  **Erreurs Système** : Épuisement des Sockets (`socket`), Erreur de Configuration / CrashLoop (`config`).
 
 ---
 
